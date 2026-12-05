@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriNews | Learn</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        header {
+            background: #20243a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: #20243a;
+            color: white;
+            padding: 65px 8% 80px;
+        }
+
+        .eyebrow {
+            color: #b9c3e3;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .hero h2 {
+            font-size: clamp(38px, 6vw, 65px);
+            max-width: 750px;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            color: #d3d8e8;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 22px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+        }
+
+        .section-heading p {
+            color: #68708a;
+            line-height: 1.6;
+        }
+
+        .article {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 20px rgba(32, 36, 58, 0.05);
+        }
+
+        .article-number {
+            color: #66749f;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .article h3 {
+            font-size: 23px;
+            margin: 12px 0;
+        }
+
+        .article p {
+            color: #626a80;
+            line-height: 1.8;
+        }
+
+        .article ul {
+            color: #626a80;
+            line-height: 2;
+            padding-left: 22px;
+        }
+
+        .tip {
+            background: #edf0f8;
+            border-left: 4px solid #414d78;
+            padding: 17px 20px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .checklist {
+            background: #20243a;
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin-top: 35px;
+        }
+
+        .checklist h2 {
+            margin-top: 0;
+        }
+
+        .checklist p {
+            color: #d3d8e8;
+            line-height: 1.7;
+        }
+
+        .checklist label {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #424861;
+            cursor: pointer;
+        }
+
+        .checklist input {
+            margin-right: 12px;
+            accent-color: #b9c3e3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #68708a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                padding: 45px 7%;
+            }
+
+            .article {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VeriNews.</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#news">News Check</a>
+        <a href="/quiz">Quiz</a>
+        <a href="/learn">Learn</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">The VeriNews Learning Centre</div>
+    <h2>Knowledge is your first line of defence.</h2>
+    <p>
+        In a world where information spreads in seconds,
+        knowing what to trust matters more than ever.
+        Learn how to question, investigate and verify what you see online.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Become a smarter reader.</h2>
+        <p>Four essential skills to help you navigate the digital information landscape.</p>
+    </div>
+
+    <section class="article">
+        <div class="article-number">01 — RECOGNISE</div>
+        <h3>Spot the Signs of Misinformation</h3>
+        <p>
+            Misleading information can look convincing.
+            Learning to recognise warning signs helps you pause
+            before accepting a claim as fact.
+        </p>
+        <ul>
+            <li>Headlines that use dramatic or exaggerated language.</li>
+            <li>Claims without evidence or supporting information.</li>
+            <li>Messages that pressure you to share immediately.</li>
+            <li>Statistics with no clear source or context.</li>
+        </ul>
+        <div class="tip">
+            <strong>Remember:</strong> A dramatic headline does not automatically
+            mean a story is false. Read beyond the headline and examine the evidence.
+        </div>
+    </section>
+
+    <section class="article">
+        <div class="article-number">02 — INVESTIGATE</div>
+        <h3>Check the Source</h3>
+        <p>
+            Before trusting a news report, investigate where the information
+            came from and whether the source is accountable.
+        </p>
+        <ul>
+            <li>Look for the author's name and background.</li>
+            <li>Check whether the website identifies its organisation.</li>
+            <li>Look for links to original documents, research or statements.</li>
+            <li>Compare the claim with other independent, reliable sources.</li>
+        </ul>
+        <div class="tip">
+            <strong>Remember:</strong> A professional-looking website does not
+            guarantee that its information is accurate.
+        </div>
+    </section>
+
+    <section class="article">
+        <div class="article-number">03 — QUESTION</div>
+        <h3>Understand Clickbait</h3>
+        <p>
+            Clickbait uses attention-grabbing headlines to encourage
+            people to open or share content. It can exaggerate or leave
+            out important context.
+        </p>
+        <ul>
+            <li>Be cautious of headlines promising unbelievable discoveries.</li>
+            <li>Notice when a headline creates unnecessary urgency.</li>
+            <li>Check whether the article actually supports its headline.</li>
+            <li>Do not confuse popularity with credibility.</li>
+        </ul>
+        <div class="tip">
+            <strong>Remember:</strong> Always read the full report before
+            deciding whether its headline accurately represents the story.
+        </div>
+    </section>
+
+    <section class="article">
+        <div class="article-number">04 — VERIFY</div>
+        <h3>Look Beyond the Image</h3>
+        <p>
+            Photographs and videos can be genuine but used in a misleading
+            context. An old image may be presented as if it shows a recent event.
+        </p>
+        <ul>
+            <li>Look for the original source of the image.</li>
+            <li>Check when and where it was first published.</li>
+            <li>Use reverse image search to find earlier appearances.</li>
+            <li>Compare the image with reliable reports about the event.</li>
+        </ul>
+        <div class="tip">
+            <strong>Remember:</strong> An authentic image can still be used
+            to support a misleading claim.
+        </div>
+    </section>
+
+    <section class="checklist">
+        <h2>Before You Share...</h2>
+        <p>Use this quick checklist whenever you come across a surprising news story.</p>
+
+        <label>
+            <input type="checkbox">
+            Have I checked who published this information?
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Have I read beyond the headline?
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Have I checked the date and context?
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Have I looked for supporting evidence?
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Have I compared it with other reliable sources?
+        </label>
+    </section>
+
+</div>
+
+<footer>
+    VeriNews. — Think Critically. Verify Responsibly.
+</footer>
+
+</body>
+</html>

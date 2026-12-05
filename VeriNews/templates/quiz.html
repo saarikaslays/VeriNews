@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriNews | Quiz</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        header {
+            background: #20243a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro p {
+            color: #68708a;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(32, 36, 58, 0.07);
+        }
+
+        #progress {
+            color: #68708a;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        #question {
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #dce0eb;
+            border-radius: 8px;
+            background: white;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            color: #20243a;
+        }
+
+        .option:hover:not(:disabled) {
+            background: #f0f2f9;
+        }
+
+        .option:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background: #e3f3e8;
+            border-color: #65a77a;
+        }
+
+        .incorrect {
+            background: #fbe8e8;
+            border-color: #d77b7b;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .main-button {
+            background: #414d78;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .main-button:hover {
+            background: #20243a;
+        }
+
+        #nextButton, #result {
+            display: none;
+        }
+
+        #result {
+            text-align: center;
+        }
+
+        #result h2 {
+            font-size: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .quiz-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VeriNews.</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#news">News Check</a>
+        <a href="/quiz">Quiz</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>Test Your Media Literacy.</h1>
+        <p>Can you tell reliable information from misleading news?</p>
+    </div>
+
+    <div class="quiz-card">
+
+        <div id="quiz">
+            <div id="progress"></div>
+            <h2 id="question"></h2>
+            <div id="options"></div>
+            <p id="feedback"></p>
+            <button id="nextButton" class="main-button"
+                onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <div id="result">
+            <h2>Quiz Completed!</h2>
+            <p id="score"></p>
+            <p id="message"></p>
+            <button class="main-button" onclick="restartQuiz()">
+                Retake Quiz
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "What should you do before sharing a shocking news story?",
+            options: [
+                "Share it immediately",
+                "Check reliable sources",
+                "Believe the headline",
+                "Forward it to friends"
+            ],
+            answer: 1,
+            explanation: "Always check whether reliable sources report the same information."
+        },
+        {
+            question: "Which is the strongest sign of a reliable news source?",
+            options: [
+                "A dramatic headline",
+                "Anonymous information",
+                "Named authors and supporting evidence",
+                "Lots of exclamation marks"
+            ],
+            answer: 2,
+            explanation: "Reliable reporting usually provides authorship, evidence and sources."
+        },
+        {
+            question: "Why should you check the date of a news article?",
+            options: [
+                "Old news can be presented as new",
+                "Dates make articles longer",
+                "Newer articles are always false",
+                "Dates are not important"
+            ],
+            answer: 0,
+            explanation: "Old stories can circulate again and be mistaken for current events."
+        },
+        {
+            question: "What is clickbait?",
+            options: [
+                "A detailed research report",
+                "A headline designed to attract clicks",
+                "A government announcement",
+                "A verified news source"
+            ],
+            answer: 1,
+            explanation: "Clickbait uses attention-grabbing headlines to encourage people to click."
+        },
+        {
+            question: "What should you do if an image seems suspicious?",
+            options: [
+                "Assume it is genuine",
+                "Share it as evidence",
+                "Check its original context",
+                "Ignore where it came from"
+            ],
+            answer: 2,
+            explanation: "Checking an image's original context can reveal whether it is being misused."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function showQuestion() {
+        const q = questions[currentQuestion];
+
+        document.getElementById("progress").textContent =
+            "QUESTION " + (currentQuestion + 1) + " OF " + questions.length;
+
+        document.getElementById("question").textContent = q.question;
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("nextButton").style.display = "none";
+
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.textContent = option;
+            button.className = "option";
+            button.onclick = () => checkAnswer(index, button);
+            optionsDiv.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selected, button) {
+        const q = questions[currentQuestion];
+        const buttons = document.querySelectorAll(".option");
+
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selected === q.answer) {
+            score++;
+            button.classList.add("correct");
+            document.getElementById("feedback").textContent =
+                "Correct! " + q.explanation;
+        } else {
+            button.classList.add("incorrect");
+            buttons[q.answer].classList.add("correct");
+            document.getElementById("feedback").textContent =
+                "Not quite. " + q.explanation;
+        }
+
+        document.getElementById("nextButton").style.display = "inline-block";
+
+        if (currentQuestion === questions.length - 1) {
+            document.getElementById("nextButton").textContent = "See Results";
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            document.getElementById("nextButton").textContent = "Next Question";
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+
+        document.getElementById("score").textContent =
+            "You scored " + score + " out of " + questions.length + "!";
+
+        let message = "";
+
+        if (score === 5) {
+            message = "Excellent! You're a media literacy expert.";
+        } else if (score >= 3) {
+            message = "Good work! Keep questioning what you read.";
+        } else {
+            message = "Keep learning! Always think before you share.";
+        }
+
+        document.getElementById("message").textContent = message;
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("quiz").style.display = "block";
+        document.getElementById("result").style.display = "none";
+
+        showQuestion();
+    }
+
+    showQuestion();
+</script>
+
+</body>
+</html>

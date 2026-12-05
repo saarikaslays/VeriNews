@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthCheck</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        header {
+            background: #20243a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #20243a, #414d78);
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #dce2f5;
+        }
+
+        .checker {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .checker h2 {
+            margin-bottom: 15px;
+            color: #414d78;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 15px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #414d78;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #20243a;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f4f6fb;
+            border-radius: 12px;
+        }
+
+        .result h3 {
+            color: #414d78;
+            margin-bottom: 12px;
+        }
+
+        .result p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .chart {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 20px auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VeriNews.</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#news">News Check</a>
+        <a href="/quiz">Quiz</a>
+        <a href="/learn">Learn</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Think Before You Believe.</h2>
+    <p>Question the news. Discover the facts. Become a smarter digital citizen.</p>
+</section>
+
+<section class="checker" id="news">
+
+    <h2>News Check</h2>
+    <p>Paste a news headline or article below to analyse its language.</p>
+
+    <form method="POST">
+        <textarea name="news" placeholder="Paste your news here..." required>{{ news or '' }}</textarea>
+        <button type="submit">Check News</button>
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+        <h3>Analysis Result: {{ result }}</h3>
+
+        <p>{{ explanation }}</p>
+
+        <p><strong>Warning words found:</strong>
+        {% if matches %}
+            {{ matches | join(', ') }}
+        {% else %}
+            None
+        {% endif %}
+        </p>
+
+        <img src="{{ url_for('static', filename='chart.png') }}"
+             alt="News analysis pie chart"
+             class="chart">
+
+        <p><strong>Note:</strong> This tool checks for selected warning words. It cannot independently verify whether a news claim is true or false.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    © 2026 TruthCheck | Think Critically. Stay Informed.
+</footer>
+
+</body>
+</html>

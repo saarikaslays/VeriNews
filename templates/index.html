@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VeriNews — Think Before You Believe</title>
+    <title>VeriNews | Think Before You Believe</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -15,23 +15,13 @@
             box-sizing: border-box;
         }
 
-        :root {
-            --navy: #17243d;
-            --blue: #344968;
-            --cream: #f6f3ec;
-            --paper: #fffdf8;
-            --gold: #b9945c;
-            --muted: #7b8290;
-            --line: #e4dfd4;
-        }
-
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            background: var(--cream);
-            color: var(--navy);
+            background: #f7f5ef;
+            color: #17243b;
             font-family: 'DM Sans', sans-serif;
         }
 
@@ -40,552 +30,396 @@
             text-decoration: none;
         }
 
-        /* TOP BAR */
-
-        .topbar {
-            background: var(--navy);
-            color: #d6d8dc;
-            padding: 9px 7%;
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        /* HEADER */
-
         header {
-            padding: 25px 7%;
+            padding: 22px 8%;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--line);
-            background: var(--paper);
+            align-items: center;
+            border-bottom: 1px solid #dedbd2;
+            background: #f7f5ef;
         }
 
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 34px;
+            font-size: 30px;
             font-weight: 700;
-            letter-spacing: -1.5px;
         }
 
         .logo span {
-            color: var(--gold);
+            color: #a17d4c;
         }
 
         nav {
             display: flex;
-            gap: 32px;
             align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
         }
 
         nav a {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--blue);
-            transition: 0.25s;
+            color: #38445a;
+            transition: color 0.2s;
         }
 
         nav a:hover {
-            color: var(--gold);
+            color: #a17d4c;
         }
 
         .nav-button {
-            background: var(--navy);
+            background: #17243b;
             color: white;
-            padding: 12px 19px;
+            padding: 11px 18px;
+            border-radius: 3px;
         }
 
         .nav-button:hover {
+            background: #a17d4c;
             color: white;
-            background: var(--gold);
         }
 
-        /* HERO */
+        .topline {
+            padding: 12px 8%;
+            border-bottom: 1px solid #dedbd2;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #77786f;
+            display: flex;
+            justify-content: space-between;
+        }
 
         .hero {
-            max-width: 1250px;
-            margin: auto;
-            padding: 90px 7% 75px;
+            padding: 85px 8% 75px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 55px;
+            align-items: center;
         }
 
-        .hero-label {
-            color: var(--gold);
+        .eyebrow {
+            color: #a17d4c;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 3px;
-            margin-bottom: 25px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 0.8fr;
-            gap: 75px;
-            align-items: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(48px, 6.5vw, 82px);
-            line-height: 1.05;
-            letter-spacing: -2px;
-            font-weight: 600;
-            max-width: 720px;
+            font-size: clamp(45px, 6vw, 76px);
+            line-height: 1.08;
+            font-weight: 500;
+            max-width: 650px;
+            margin-bottom: 25px;
         }
 
         .hero h1 em {
-            color: var(--gold);
+            color: #a17d4c;
             font-weight: 500;
         }
 
-        .hero-description {
+        .hero p {
+            color: #686d75;
+            line-height: 1.8;
             max-width: 480px;
-            color: var(--muted);
             font-size: 15px;
-            line-height: 1.9;
-            margin: 25px 0 32px;
+            margin-bottom: 30px;
         }
 
         .primary-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 20px;
-            padding: 16px 23px;
-            background: var(--navy);
+            display: inline-block;
+            background: #17243b;
             color: white;
+            padding: 15px 24px;
             font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            transition: 0.3s;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
         }
 
         .primary-button:hover {
-            background: var(--gold);
-            transform: translateY(-3px);
+            background: #a17d4c;
         }
 
-        /* FEATURED EDITORIAL CARD */
-
-        .feature {
-            background: var(--navy);
+        .hero-card {
+            background: #17243b;
             color: white;
-            padding: 30px;
-            position: relative;
-            overflow: hidden;
-            min-height: 340px;
+            padding: 42px;
+            min-height: 320px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .feature::before {
-            content: "V";
-            position: absolute;
-            right: -15px;
-            top: -65px;
+        .hero-card .number {
             font-family: 'Playfair Display', serif;
-            font-size: 310px;
-            color: #ffffff08;
-            pointer-events: none;
+            font-size: 75px;
+            color: #c3a77e;
+            line-height: 1;
         }
 
-        .feature-top {
-            position: relative;
-            z-index: 1;
-        }
-
-        .feature-label {
-            color: #d8b77d;
-            font-size: 10px;
-            letter-spacing: 3px;
-            font-weight: 700;
-        }
-
-        .feature h2 {
+        .hero-card h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 35px;
-            line-height: 1.2;
-            margin-top: 45px;
-            max-width: 300px;
+            font-size: 29px;
+            font-weight: 500;
+            margin: 22px 0 12px;
         }
 
-        .feature-bottom {
-            border-top: 1px solid #ffffff35;
-            padding-top: 18px;
-            color: #c4cbd6;
-            font-size: 11px;
-            letter-spacing: 1px;
-            position: relative;
-            z-index: 1;
+        .hero-card p {
+            color: #c9ced7;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
         }
-
-        /* EDITORIAL STRIP */
 
         .editorial-strip {
-            background: #eae5da;
-            padding: 19px 7%;
+            background: #eae6dc;
+            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 15px;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--blue);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #5e625f;
         }
 
-        /* SECTION HEADINGS */
+        section.content-section {
+            padding: 85px 8%;
+        }
 
         .section-heading {
             display: flex;
             justify-content: space-between;
             align-items: end;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-
-        .section-heading small {
-            color: var(--gold);
-            font-size: 10px;
-            letter-spacing: 2px;
-            font-weight: 700;
+            gap: 25px;
+            margin-bottom: 35px;
         }
 
         .section-heading h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 35px;
-            margin-top: 8px;
-            font-weight: 600;
+            font-size: 42px;
+            font-weight: 500;
         }
 
-        /* THREE MODULES */
+        .section-heading p {
+            max-width: 380px;
+            color: #77786f;
+            font-size: 13px;
+            line-height: 1.7;
+        }
 
         .modules {
-            max-width: 1250px;
-            margin: 85px auto;
-            padding: 0 7%;
-        }
-
-        .module-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
-        .module {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            padding: 30px;
+        .module-card {
+            border: 1px solid #dedbd2;
+            padding: 32px;
             min-height: 250px;
-            transition: 0.3s;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, background 0.2s;
         }
 
-        .module:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px #17243d10;
+        .module-card:hover {
+            transform: translateY(-5px);
+            background: #fffefa;
         }
 
         .module-number {
-            color: var(--gold);
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-        }
-
-        .module h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            margin: 28px 0 12px;
-        }
-
-        .module p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .module-link {
-            margin-top: auto;
-            padding-top: 22px;
-            color: var(--blue);
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .module-link:hover {
-            color: var(--gold);
-        }
-
-        /* NEWS CHECKER */
-
-        .checker-section {
-            background: #eae5da;
-            padding: 85px 7%;
-        }
-
-        .checker-layout {
-            max-width: 1250px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 35px;
-            align-items: start;
-        }
-
-        .checker {
-            background: var(--paper);
-            padding: 45px;
-            border: 1px solid var(--line);
-        }
-
-        .checker-label {
-            color: var(--gold);
-            font-size: 10px;
-            font-weight: 700;
             letter-spacing: 2px;
+            color: #a17d4c;
+            font-weight: 700;
         }
 
-        .checker h2 {
+        .module-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 40px;
-            margin: 15px 0;
+            font-size: 28px;
+            font-weight: 500;
+            margin: 25px 0 12px;
         }
 
-        .checker > p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.9;
-            max-width: 600px;
-        }
-
-        textarea {
-            display: block;
-            width: 100%;
-            min-height: 180px;
-            margin: 25px 0 17px;
-            padding: 20px;
-            background: #faf9f5;
-            border: 1px solid var(--line);
-            resize: vertical;
-            outline: none;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
+        .module-card p {
+            color: #77786f;
+            font-size: 13px;
             line-height: 1.7;
         }
 
-        textarea:focus {
-            border-color: var(--gold);
-        }
-
-        button {
-            background: var(--navy);
-            color: white;
-            border: none;
-            padding: 16px 27px;
+        .module-link {
+            margin-top: 25px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: 0.3s;
+            color: #a17d4c;
         }
 
-        button:hover {
-            background: var(--gold);
+        .checker-section {
+            background: #ebe7de;
         }
 
-        /* SIDEBAR */
-
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+        .checker-box {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fffefa;
+            padding: 45px;
+            border: 1px solid #dedbd2;
         }
 
-        .side-card {
-            background: var(--paper);
-            padding: 27px;
-            border: 1px solid var(--line);
-        }
-
-        .side-card h3 {
+        .checker-box h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            margin: 12px 0 20px;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 12px;
         }
 
-        .side-card p {
-            font-size: 13px;
-            line-height: 1.9;
-            color: var(--muted);
+        .checker-box > p {
+            color: #77786f;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
         }
 
-        .side-card.dark {
-            background: var(--navy);
-            color: white;
+        textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 18px;
+            border: 1px solid #d8d5cd;
+            background: #faf9f5;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #a17d4c;
+        }
+
+        .check-button {
+            margin-top: 18px;
             border: none;
-        }
-
-        .side-card.dark h3 {
+            background: #17243b;
             color: white;
+            padding: 15px 25px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
-        .side-card.dark p {
-            color: #c5ccda;
+        .check-button:hover {
+            background: #a17d4c;
         }
-
-        .side-card.dark small {
-            color: #d8b77d;
-            letter-spacing: 2px;
-            font-size: 10px;
-        }
-
-        /* RESULTS */
 
         .result {
             margin-top: 30px;
             padding: 25px;
-            background: #eeece5;
-            border-left: 4px solid var(--gold);
+            background: #f3f0e8;
+            border-left: 3px solid #a17d4c;
         }
 
         .result h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 26px;
+            font-size: 25px;
+            font-weight: 500;
             margin-bottom: 15px;
         }
 
         .result p {
-            font-size: 14px;
-            line-height: 1.9;
-            margin: 12px 0;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 10px 0;
         }
 
         .chart {
             display: block;
-            max-width: 400px;
             width: 100%;
+            max-width: 380px;
             margin: 25px auto;
         }
 
-        /* FOOTER */
+        .note {
+            color: #77786f;
+            font-size: 12px !important;
+        }
 
-        footer {
-            background: var(--navy);
-            color: #c5ccda;
-            padding: 50px 7% 25px;
+        .reminder {
+            padding: 75px 8%;
             text-align: center;
         }
 
-        footer h2 {
+        .reminder h2 {
             font-family: 'Playfair Display', serif;
-            color: white;
-            font-size: 34px;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 15px;
         }
 
-        footer p {
-            font-size: 12px;
-            margin-top: 12px;
+        .reminder p {
+            color: #77786f;
+            font-size: 14px;
             line-height: 1.8;
+            max-width: 570px;
+            margin: 0 auto 25px;
         }
 
-        .footer-line {
-            border-top: 1px solid #ffffff25;
-            margin-top: 30px;
-            padding-top: 20px;
-            font-size: 10px;
-            letter-spacing: 1px;
+        footer {
+            padding: 28px 8%;
+            background: #17243b;
+            color: #c9ced7;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 11px;
         }
 
-        /* ANIMATIONS */
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero, .modules, .checker {
-            animation: fadeUp 0.8s ease both;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 850px) {
-            .hero-grid,
-            .checker-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .module-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature {
-                min-height: 280px;
-            }
-
-            .hero {
-                padding-top: 60px;
-            }
-        }
-
-        @media (max-width: 600px) {
+        @media (max-width: 800px) {
             header {
                 flex-direction: column;
-                gap: 20px;
+                gap: 18px;
             }
 
             nav {
+                justify-content: center;
                 gap: 15px;
-                flex-wrap: wrap;
+            }
+
+            .topline {
                 justify-content: center;
             }
 
-            .topbar {
-                justify-content: center;
-                text-align: center;
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 55px;
             }
 
-            .hero h1 {
-                font-size: 48px;
+            .modules {
+                grid-template-columns: 1fr;
             }
 
-            .checker {
+            .section-heading {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .checker-box {
                 padding: 25px;
-            }
-
-            .checker h2 {
-                font-size: 32px;
-            }
-
-            .section-heading h2 {
-                font-size: 28px;
-            }
-
-            .editorial-strip {
-                justify-content: center;
-                text-align: center;
             }
         }
     </style>
 </head>
 
 <body>
-
-<div class="topbar">
-    <span>Independent thinking starts here</span>
-    <span>VeriNews • Digital Edition 2026</span>
-</div>
 
 <header>
     <a href="/" class="logo">VeriNews<span>.</span></a>
@@ -595,155 +429,136 @@
         <a href="#modules">Explore</a>
         <a href="#news">News Check</a>
         <a href="/quiz">Quiz</a>
+        <a href="/learn">Learn</a>
         <a href="/faq">FAQ</a>
-        <a href="/learn" class="nav-button">Learn →</a>
     </nav>
 </header>
 
-<!-- HERO -->
-
-<section class="hero">
-
-    <div class="hero-label">THE DIGITAL VERIFICATION DESK</div>
-
-    <div class="hero-grid">
-
-        <div>
-            <h1>
-                The truth deserves a <em>second look.</em>
-            </h1>
-
-            <p class="hero-description">
-                Information travels fast. Accuracy takes thought.
-                Learn to question headlines, recognise misleading
-                language and become a more informed digital reader.
-            </p>
-
-            <a href="#news" class="primary-button">
-                START VERIFYING <span>→</span>
-            </a>
-        </div>
-
-        <div class="feature">
-
-            <div class="feature-top">
-                <div class="feature-label">THE VERIFICATION TIMES</div>
-
-                <h2>
-                    Don't just read the news. Understand it.
-                </h2>
-            </div>
-
-            <div class="feature-bottom">
-                MEDIA LITERACY • CRITICAL THINKING • AWARENESS
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<div class="editorial-strip">
-    <span>QUESTION THE HEADLINES</span>
-    <span>✳</span>
-    <span>EXAMINE THE SOURCES</span>
-    <span>✳</span>
-    <span>THINK CRITICALLY</span>
+<div class="topline">
+    <span>Independent thinking starts here</span>
+    <span>VeriNews · Digital Edition 2026</span>
 </div>
 
-<!-- MODULES -->
+<main>
 
-<section class="modules" id="modules">
-
-    <div class="section-heading">
+    <section class="hero">
         <div>
-            <small>EXPLORE VERINEWS</small>
-            <h2>Your verification toolkit.</h2>
+            <div class="eyebrow">A guide to smarter digital citizenship</div>
+
+            <h1>The truth deserves a <em>second look.</em></h1>
+
+            <p>
+                In a world where information travels faster than ever,
+                knowing what to believe matters. Explore, question and
+                understand the news before you share it.
+            </p>
+
+            <a href="#news" class="primary-button">CHECK A NEWS STORY →</a>
         </div>
+
+        <div class="hero-card">
+            <div class="number">01</div>
+            <div>
+                <h2>Pause. Question. Verify.</h2>
+                <p>
+                    A little curiosity can make a big difference.
+                    Learn to recognise warning signs and think critically
+                    about the information you encounter.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="editorial-strip">
+        <span>Think critically</span>
+        <span>Question sources</span>
+        <span>Recognise warning signs</span>
+        <span>Share responsibly</span>
     </div>
 
-    <div class="module-grid">
-
-        <a href="#news" class="module">
-            <div class="module-number">01</div>
-            <h3>News Check.</h3>
+    <section class="content-section" id="modules">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">Explore VeriNews</div>
+                <h2>Knowledge is your best filter.</h2>
+            </div>
             <p>
-                Examine a headline or article and identify
-                selected language patterns that may warrant
-                closer attention.
+                Build your news literacy through simple tools,
+                interactive activities and useful information.
             </p>
-            <div class="module-link">ANALYSE A STORY →</div>
-        </a>
+        </div>
 
-        <a href="/quiz" class="module">
-            <div class="module-number">02</div>
-            <h3>The Quiz.</h3>
+        <div class="modules">
+
+            <a href="#news" class="module-card">
+                <div>
+                    <div class="module-number">01 / ANALYSE</div>
+                    <h3>News Check</h3>
+                    <p>
+                        Examine a news headline or article for selected
+                        warning words and sensational language.
+                    </p>
+                </div>
+                <div class="module-link">TRY THE CHECKER →</div>
+            </a>
+
+            <a href="/quiz" class="module-card">
+                <div>
+                    <div class="module-number">02 / TEST YOURSELF</div>
+                    <h3>Quiz</h3>
+                    <p>
+                        Put your knowledge to the test with interactive
+                        questions about news and media literacy.
+                    </p>
+                </div>
+                <div class="module-link">TAKE THE QUIZ →</div>
+            </a>
+
+            <a href="/learn" class="module-card">
+                <div>
+                    <div class="module-number">03 / UNDERSTAND</div>
+                    <h3>Learn</h3>
+                    <p>
+                        Discover how misinformation spreads and
+                        explore ways to evaluate information online.
+                    </p>
+                </div>
+                <div class="module-link">START LEARNING →</div>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="content-section checker-section" id="news">
+        <div class="checker-box">
+            <div class="eyebrow">The VeriNews analysis desk</div>
+
+            <h2>Give that headline a second look.</h2>
+
             <p>
-                Test your understanding of misinformation,
-                digital media and the importance of
-                responsible information sharing.
-            </p>
-            <div class="module-link">TEST YOUR KNOWLEDGE →</div>
-        </a>
-
-        <a href="/learn" class="module">
-            <div class="module-number">03</div>
-            <h3>Learn.</h3>
-            <p>
-                Discover how misinformation spreads,
-                understand verification techniques and
-                develop stronger digital literacy skills.
-            </p>
-            <div class="module-link">EXPLORE THE GUIDE →</div>
-        </a>
-
-    </div>
-
-</section>
-
-<!-- NEWS CHECK -->
-
-<section class="checker-section" id="news">
-
-    <div class="checker-layout">
-
-        <section class="checker">
-
-            <div class="checker-label">01 — THE NEWS DESK</div>
-
-            <h2>Let's examine the story.</h2>
-
-            <p>
-                Found a headline that seems suspicious?
-                Paste a news headline or article below.
-                VeriNews will examine it for selected
-                warning words and patterns.
+                Paste a news headline or article below to analyse its
+                language for selected warning words.
             </p>
 
             <form method="POST">
-
                 <textarea
                     name="news"
                     placeholder="Paste your news headline or article here..."
                     required>{{ news or '' }}</textarea>
 
-                <button type="submit">
+                <button type="submit" class="check-button">
                     ANALYSE NEWS →
                 </button>
-
             </form>
 
             {% if result %}
-
             <div class="result">
-
                 <h3>Analysis Result: {{ result }}</h3>
 
                 <p>{{ explanation }}</p>
 
                 <p>
                     <strong>Warning words found:</strong>
-
                     {% if matches %}
                         {{ matches | join(', ') }}
                     {% else %}
@@ -754,75 +569,39 @@
                 <img
                     src="{{ url_for('static', filename='chart.png') }}"
                     alt="News analysis pie chart"
-                    class="chart">
+                    class="chart"
+                >
 
-                <p>
-                    <strong>Important:</strong>
-                    This tool identifies selected warning words.
-                    It cannot independently establish whether
-                    a news claim is true or false.
+                <p class="note">
+                    Important: This tool identifies selected warning
+                    words in the text. It cannot independently verify
+                    whether a news claim is true or false. Always check
+                    reliable sources before drawing conclusions.
                 </p>
-
             </div>
-
             {% endif %}
+        </div>
+    </section>
 
-        </section>
+    <section class="reminder">
+        <div class="eyebrow">A final reminder</div>
 
-        <aside class="sidebar">
+        <h2>Don't just read the news. Understand it.</h2>
 
-            <div class="side-card">
+        <p>
+            Check the source, look for supporting evidence, compare
+            different reports and think before sharing. Being informed
+            starts with asking the right questions.
+        </p>
 
-                <div class="checker-label">THE VERIFICATION DESK</div>
+        <a href="/faq" class="primary-button">EXPLORE OUR FAQ →</a>
+    </section>
 
-                <h3>Three steps to smarter reading.</h3>
-
-                <p>
-                    01. Question what you read.
-                </p>
-
-                <p>
-                    02. Examine where it comes from.
-                </p>
-
-                <p>
-                    03. Verify before sharing.
-                </p>
-
-            </div>
-
-            <div class="side-card dark">
-
-                <small>A DAILY REMINDER</small>
-
-                <h3>Pause. Question. Verify.</h3>
-
-                <p>
-                    A convincing headline isn't necessarily
-                    an accurate one. Take a moment to look
-                    beyond the words.
-                </p>
-
-            </div>
-
-        </aside>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-    <h2>VeriNews.</h2>
-
-    <p>Think critically. Stay informed.</p>
-
-    <div class="footer-line">
-        © 2026 VERINEWS • A DIGITAL NEWS LITERACY PROJECT
-    </div>
-
+    <span>© 2026 VeriNews. All rights reserved.</span>
+    <span>Think Critically. Stay Informed.</span>
 </footer>
 
 </body>

@@ -1,3 +1,6 @@
 flask
 gunicorn
 matplotlib
+google-genai
+python-dotenv
+openai

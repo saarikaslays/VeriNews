@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,18 +65,6 @@
 
         nav a:hover {
             color: #a17d4c;
-        }
-
-        .nav-button {
-            background: #17243b;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 3px;
-        }
-
-        .nav-button:hover {
-            background: #a17d4c;
-            color: white;
         }
 
         .topline {
@@ -320,36 +308,105 @@
             background: #a17d4c;
         }
 
+        /* MAIN RESULT SECTION */
+
         .result {
-            margin-top: 30px;
-            padding: 25px;
+            margin-top: 35px;
+            padding: 32px;
             background: #f3f0e8;
-            border-left: 3px solid #a17d4c;
+            border-top: 1px solid #dedbd2;
+            border-bottom: 1px solid #dedbd2;
         }
 
-        .result h3 {
+        .result-label {
+            color: #a17d4c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .result-title {
             font-family: 'Playfair Display', serif;
-            font-size: 25px;
-            font-weight: 500;
-            margin-bottom: 15px;
+            font-size: clamp(34px, 5vw, 54px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            color: #17243b;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
         }
 
-        .result p {
-            font-size: 13px;
+        .result-explanation {
+            font-size: 15px;
             line-height: 1.8;
-            margin: 10px 0;
+            color: #555e6c;
+            max-width: 650px;
+            margin-bottom: 25px;
         }
 
-        .chart {
+        .warning-section {
+            padding: 20px 0;
+            border-top: 1px solid #dedbd2;
+            border-bottom: 1px solid #dedbd2;
+        }
+
+        .warning-section strong {
             display: block;
-            width: 100%;
-            max-width: 380px;
-            margin: 25px auto;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #a17d4c;
+            margin-bottom: 12px;
+        }
+
+        .warning-words {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #38445a;
+        }
+
+        /* AI ANALYSIS SECTION */
+
+        .ai-analysis {
+            margin-top: 30px;
+            padding: 28px;
+            background: #fffefa;
+            border: 1px solid #dedbd2;
+            border-left: 4px solid #a17d4c;
+        }
+
+        .ai-label {
+            color: #a17d4c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .ai-analysis h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            color: #17243b;
+        }
+
+        .ai-analysis .ai-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #38445a;
+            white-space: pre-wrap;
         }
 
         .note {
             color: #77786f;
             font-size: 12px !important;
+            line-height: 1.7;
+            margin-top: 20px;
         }
 
         .reminder {
@@ -396,6 +453,7 @@
 
             .topline {
                 justify-content: center;
+                text-align: center;
             }
 
             .hero {
@@ -414,6 +472,14 @@
 
             .checker-box {
                 padding: 25px;
+            }
+
+            .result {
+                padding: 24px;
+            }
+
+            .ai-analysis {
+                padding: 22px;
             }
         }
     </style>
@@ -553,31 +619,38 @@
 
             {% if result %}
             <div class="result">
-                <h3>Analysis Result: {{ result }}</h3>
 
-                <p>{{ explanation }}</p>
+                <div class="result-label">VeriNews verdict</div>
 
-                <p>
-                    <strong>Warning words found:</strong>
-                    {% if matches %}
-                        {{ matches | join(', ') }}
-                    {% else %}
-                        None
-                    {% endif %}
+                <h2 class="result-title">{{ result }}</h2>
+
+                <p class="result-explanation">
+                    {{ explanation }}
                 </p>
 
-                <img
-                    src="{{ url_for('static', filename='chart.png') }}"
-                    alt="News analysis pie chart"
-                    class="chart"
-                >
+            
+
+                <div class="ai-analysis">
+                    <div class="ai-label">Further examination</div>
+
+                    <h3>AI-Powered Analysis</h3>
+
+                    <p class="ai-text">{{ ai_analysis or "AI analysis is currently unavailable." }}</p>
+
+                    <p class="note">
+                        This is an AI-generated assessment, not confirmation
+                        of factual accuracy. Always consult reliable sources.
+                    </p>
+                </div>
 
                 <p class="note">
-                    Important: This tool identifies selected warning
-                    words in the text. It cannot independently verify
-                    whether a news claim is true or false. Always check
-                    reliable sources before drawing conclusions.
+                    Important: The keyword checker identifies selected
+                    warning words. The AI provides an assessment of the
+                    claims and language, but neither independently
+                    confirms whether a news story is true or false.
+                    Always check reliable sources.
                 </p>
+
             </div>
             {% endif %}
         </div>
@@ -606,4 +679,3 @@
 
 </body>
 </html>
-```

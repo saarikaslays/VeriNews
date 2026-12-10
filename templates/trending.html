@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending News | VeriNews</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f7f4ed;
+            color: #17243d;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #ded9ce;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: #344968;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b18b59;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .eyebrow {
+            color: #a17d4d;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 58px);
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #687386;
+            margin-bottom: 50px;
+            line-height: 1.7;
+        }
+
+        .category {
+            margin-bottom: 55px;
+        }
+
+        .category h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #d9d4c9;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .article {
+            background: #fffefa;
+            padding: 25px;
+            border: 1px solid #e9e4d9;
+            border-radius: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .article:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #17243d12;
+        }
+
+        .publisher {
+            color: #a17d4d;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .article h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .date {
+            color: #89909b;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .article a {
+            color: #344968;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .article a:hover {
+            color: #a17d4d;
+        }
+
+        .empty {
+            color: #687386;
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #89909b;
+            border-top: 1px solid #ded9ce;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VeriNews.</div>
+
+    <nav>
+        <a href="/">News Check</a>
+        <a href="/trending">Trending</a>
+        <a href="/quiz">Quiz</a>
+        <a href="/learn">Learn</a>
+        <a href="/faq">FAQ</a>
+    </nav>
+</header>
+
+<main>
+
+    <p class="eyebrow">The Newsroom · Live Updates</p>
+
+    <h1>What's happening?</h1>
+
+    <p class="intro">
+        A look at the stories making headlines across India and the world.
+        Remember to verify before you believe.
+    </p>
+
+    {% for category in ["India", "World", "Science & Technology"] %}
+
+    <section class="category">
+
+        <h2>{{ category }}</h2>
+
+        <div class="articles">
+
+            {% for article in articles if article.category == category %}
+
+            <article class="article">
+
+                <p class="publisher">{{ article.publisher }}</p>
+
+                <h3>{{ article.title }}</h3>
+
+                <p class="date">{{ article.date }}</p>
+
+                <a href="/?news={{ article.title | urlencode }}">
+                    Check this story →
+                </a>
+
+                <br><br>
+
+                <a href="{{ article.link }}" target="_blank" rel="noopener noreferrer">
+                    Read full article ↗
+                </a>
+
+            </article>
+
+            {% else %}
+
+            <p class="empty">No headlines available right now.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endfor %}
+
+</main>
+
+<footer>
+    VeriNews · Think Before You Believe
+</footer>
+
+</body>
+</html>

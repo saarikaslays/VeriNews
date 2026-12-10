@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Claim Comparison | VeriNews</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f7f4ed;
+            color: #17243d;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #ded9ce;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: #344968;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b18b59;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .eyebrow {
+            color: #a17d4d;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 58px);
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #687386;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .comparison-form {
+            background: #fffefa;
+            border: 1px solid #e9e4d9;
+            padding: 30px;
+            border-radius: 5px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 210px;
+            padding: 16px;
+            border: 1px solid #d9d4c9;
+            border-radius: 4px;
+            background: #fffefa;
+            color: #17243d;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #344968;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 15px 28px;
+            background: #17243d;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #344968;
+        }
+
+        .result {
+            margin-top: 45px;
+            background: #fffefa;
+            border: 1px solid #e9e4d9;
+            border-radius: 5px;
+            padding: 30px;
+        }
+
+        .result h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 22px;
+        }
+
+        .result-content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+            color: #344968;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #89909b;
+            border-top: 1px solid #ded9ce;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VeriNews.</div>
+
+    <nav>
+        <a href="/">News Check</a>
+        <a href="/trending">Trending</a>
+        <a href="/comparison">Compare</a>
+        <a href="/quiz">Quiz</a>
+        <a href="/learn">Learn</a>
+        <a href="/faq">FAQ</a>
+    </nav>
+</header>
+
+<main>
+
+    <p class="eyebrow">The Newsroom · Compare Reports</p>
+
+    <h1>Two reports. One story.</h1>
+
+    <p class="intro">
+        Compare how different reports cover the same event.
+        Discover what they agree on, where they differ, and what
+        information still needs verification.
+    </p>
+
+    <form method="POST" class="comparison-form">
+
+        <div class="input-grid">
+
+            <div>
+                <label for="report_one">Report One</label>
+
+                <textarea
+                    id="report_one"
+                    name="report_one"
+                    placeholder="Paste the first news report or claim here..."
+                    required>{{ report_one }}</textarea>
+            </div>
+
+            <div>
+                <label for="report_two">Report Two</label>
+
+                <textarea
+                    id="report_two"
+                    name="report_two"
+                    placeholder="Paste the second news report or claim here..."
+                    required>{{ report_two }}</textarea>
+            </div>
+
+        </div>
+
+        <button type="submit">Compare Reports →</button>
+
+    </form>
+
+    {% if result %}
+
+    <section class="result">
+
+        <p class="eyebrow">AI Analysis</p>
+
+        <h2>Your Comparison</h2>
+
+        <div class="result-content">{{ result }}</div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    VeriNews · Think Before You Believe
+</footer>
+
+</body>
+</html>
